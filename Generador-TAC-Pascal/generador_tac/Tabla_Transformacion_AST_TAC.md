@@ -17,7 +17,7 @@ El generador debe utilizar estrictamente las siguientes herramientas para cumpli
 
 A continuación se detalla cómo se procesa cada tipo de nodo específico del AST para generar código intermedio. La siguiente taxonomía lista el esquema lógico que el implementador de PHP debe respetar de acuerdo al tipo del elemento parseado:
 
-### 1️⃣ Program
+### 1 Program
 Representa el programa completo, que funje como la raíz del AST original.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -30,7 +30,7 @@ Representa el programa completo, que funje como la raíz del AST original.
 
 ---
 
-### 2️⃣ Block
+### 2 Block
 Representa un bloque de sentencias (típicamente encuadrado entre `begin` y `end`).
 *   **Ejemplo Pascal:**
     ```pascal
@@ -43,7 +43,7 @@ Representa un bloque de sentencias (típicamente encuadrado entre `begin` y `end
 
 ---
 
-### 3️⃣ Assignment (Asignación)
+### 3 Assignment (Asignación)
 Nodo de asignación para depositar valores evaluables dentro de identificadores/variables.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -57,7 +57,7 @@ Nodo de asignación para depositar valores evaluables dentro de identificadores/
 
 ---
 
-### 4️⃣ Variable
+### 4 Variable
 El uso directo e instanciado de una referencia en operaciones atómicas.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -67,7 +67,7 @@ El uso directo e instanciado de una referencia en operaciones atómicas.
 
 ---
 
-### 5️⃣ Constant (Constantes)
+### 5 Constant (Constantes)
 Cualquier tipo de primitivos fijos nativos de Pascal, englobando números, lógicos o cadena de texto (strings).
 *   **Ejemplo Pascal:**
     ```pascal
@@ -79,7 +79,7 @@ Cualquier tipo de primitivos fijos nativos de Pascal, englobando números, lógi
 
 ---
 
-### 6️⃣ Binary Operation (Operaciones binarias)
+### 6 Binary Operation (Operaciones binarias)
 Nodos matemáticos operables hacia un par, como suma, resta, multiplicación, división y módulo.
 *   **Ejemplos Pascal:**
     ```pascal
@@ -103,7 +103,7 @@ Nodos matemáticos operables hacia un par, como suma, resta, multiplicación, di
 
 ---
 
-### 7️⃣ Relational Operation (Comparaciones)
+### 7 Relational Operation (Comparaciones)
 Comparadores relacionales limitativos, vitales en expresiones analizadas que devuelven resultados booleanos resolubles.
 *   **Ejemplos Pascal:**
     ```pascal
@@ -122,7 +122,7 @@ Comparadores relacionales limitativos, vitales en expresiones analizadas que dev
 
 ---
 
-### 8️⃣ Logical Operation (Operadores lógicos)
+### 8 Logical Operation (Operadores lógicos)
 Evaluación e intersección de lógicas condicionales.
 *   **Ejemplos Pascal:**
     ```pascal
@@ -136,7 +136,7 @@ Evaluación e intersección de lógicas condicionales.
 
 ---
 
-### 9️⃣ UnaryOp (Operadores Unarios)
+### 9 UnaryOp (Operadores Unarios)
 Operaciones que se aplican sobre un solo operando, como negaciones aritméticas o lógicas.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -149,7 +149,7 @@ Operaciones que se aplican sobre un solo operando, como negaciones aritméticas 
 
 ---
 
-### 🔟 IF
+### IF
 Evaluación condicional que forzará el desvío si no se cumple el requisito interno (cero/negativo).
 *   **Ejemplo Pascal:**
     ```pascal
@@ -166,7 +166,7 @@ Evaluación condicional que forzará el desvío si no se cumple el requisito int
 
 ---
 
-### 11️⃣ IF ELSE
+### 11 IF ELSE
 Variación del condicional con ramificación paralela y mutuamente excluyente.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -188,7 +188,7 @@ Variación del condicional con ramificación paralela y mutuamente excluyente.
 
 ---
 
-### 12️⃣ WHILE
+### 12 WHILE
 Algoritmo cíclico recurrente por desvío incondicional final que requiere de dos etiquetas independientes.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -208,7 +208,7 @@ Algoritmo cíclico recurrente por desvío incondicional final que requiere de do
 
 ---
 
-### 13️⃣ FOR
+### 13 FOR
 Estructura iterativa definida mediante un contador. Se mapea mediante control posicional y saltos evaluables simulando un bucle While interno.
 *   **Ejemplo Pascal:**
     ```pascal
@@ -231,7 +231,7 @@ Estructura iterativa definida mediante un contador. Se mapea mediante control po
 
 ---
 
-### 14️⃣ Procedure / Function Call
+### 14 Procedure / Function Call
 Manejo de saltos en memoria hacia subrutinas declaradas en el código usando la pila de parámetros y el invocador.
 
 *   **Ejemplo Pascal:**

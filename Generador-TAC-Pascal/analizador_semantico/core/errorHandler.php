@@ -98,7 +98,7 @@ class ErrorHandler {
     public function getFormattedErrors(): array {
         $formatted = [];
         foreach ($this->errors as $error) {
-            $icon = $error->severity === 'error' ? '❌' : '⚠️';
+            $icon = $error->severity === 'error' ? 'Error' : 'Aviso';
             $formatted[] = [
                 'icon' => $icon,
                 'message' => $error->message,

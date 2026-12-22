@@ -12,35 +12,35 @@
  * ─── VALIDACIONES IMPLEMENTADAS (checklist rúbrica) ───
  * 
  * TIPADO DE DATOS:
- *   ✔ R1.  Compatibilidad de tipos en asignaciones
- *   ✔ R2.  Compatibilidad de tipos en operaciones aritméticas
- *   ✔ R3.  Compatibilidad de tipos en operaciones relacionales
- *   ✔ R4.  Compatibilidad de tipos en operaciones lógicas
- *   ✔ R5.  Promoción automática integer → real
- *   ✔ R6.  Prohibición de narrowing real → integer
- *   ✔ R7.  Condiciones booleanas obligatorias (IF, WHILE, REPEAT)
- *   ✔ R8.  Variable de control FOR debe ser integer
- *   ✔ R9.  Operador NOT solo con boolean
- *   ✔ R10. Negación unaria solo con numéricos
- *   ✔ R11. Tipo de dato no reconocido en declaración
+ *   R1.  Compatibilidad de tipos en asignaciones
+ *   R2.  Compatibilidad de tipos en operaciones aritméticas
+ *   R3.  Compatibilidad de tipos en operaciones relacionales
+ *   R4.  Compatibilidad de tipos en operaciones lógicas
+ *   R5.  Promoción automática integer → real
+ *   R6.  Prohibición de narrowing real → integer
+ *   R7.  Condiciones booleanas obligatorias (IF, WHILE, REPEAT)
+ *   R8.  Variable de control FOR debe ser integer
+ *   R9.  Operador NOT solo con boolean
+ *   R10. Negación unaria solo con numéricos
+ *   R11. Tipo de dato no reconocido en declaración
  * 
  * DETECCIÓN DE ERRORES DE AMBIGÜEDAD:
- *   ✔ A1. Redeclaración en el mismo scope
- *   ✔ A2. Identificador con mismo nombre en múltiples scopes (shadowing)
- *   ✔ A3. Identificador con mismo nombre pero diferente tipo entre scopes
- *   ✔ A4. Uso de variable no declarada
- *   ✔ A5. Uso de variable no inicializada (warning)
- *   ✔ A6. Variable declarada pero nunca utilizada (warning)
- *   ✔ A7. Asignación a variable de control FOR dentro del cuerpo
- *   ✔ A8. Contexto confuso por múltiples interpretaciones posibles
+ *   A1. Redeclaración en el mismo scope
+ *   A2. Identificador con mismo nombre en múltiples scopes (shadowing)
+ *   A3. Identificador con mismo nombre pero diferente tipo entre scopes
+ *   A4. Uso de variable no declarada
+ *   A5. Uso de variable no inicializada (warning)
+ *   A6. Variable declarada pero nunca utilizada (warning)
+ *   A7. Asignación a variable de control FOR dentro del cuerpo
+ *   A8. Contexto confuso por múltiples interpretaciones posibles
  * 
  * TABLA DE SÍMBOLOS:
- *   ✔ S1. Registro de identificadores
- *   ✔ S2. Tipos de datos asociados
- *   ✔ S3. Alcance (scope) de cada símbolo
- *   ✔ S4. Línea de declaración
- *   ✔ S5. Estado de inicialización
- *   ✔ S6. Conteo de usos (referencias)
+ *   S1. Registro de identificadores
+ *   S2. Tipos de datos asociados
+ *   S3. Alcance (scope) de cada símbolo
+ *   S4. Línea de declaración
+ *   S5. Estado de inicialización
+ *   S6. Conteo de usos (referencias)
  */
 
 require_once __DIR__ . '/symbolTable.php';

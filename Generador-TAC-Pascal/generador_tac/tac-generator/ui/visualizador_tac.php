@@ -77,22 +77,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Verificar errores semánticos para el mensaje (Solo errores críticos cambian el status)
             if ($errorHandler->hasCriticalErrors()) {
                 $semanticErrors = $errorHandler->getFormattedErrors();
-                $statusMessage  = '❌ Error semántico crítico detectado. El generador TAC podría producir resultados inesperados.';
+                $statusMessage  = 'Error semántico crítico detectado. El generador TAC podría producir resultados inesperados.';
                 $statusClass    = 'error';
             } else {
-                $statusMessage = '🚀 ¡Compilación exitosa!';
+                $statusMessage = '¡Compilación exitosa!';
                 $statusClass   = 'success';
             }
 
         } catch (\Throwable $e) {
-            $statusMessage = '💥 Colisión en el pipeline: ' . htmlspecialchars($e->getMessage());
+            $statusMessage = 'Colisión en el pipeline: ' . htmlspecialchars($e->getMessage());
             $statusClass   = 'error';
             $tacOutput     = '';
             $tacData       = '[]';
             $astOutput     = '';
         }
     } else {
-        $statusMessage = '🌌 El vacío no puede ser compilado. Ingresa código Pascal.';
+        $statusMessage = 'El vacío no puede ser compilado. Ingresa código Pascal.';
         $statusClass   = 'warning';
     }
 }
@@ -565,9 +565,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="logo-badge">TAC Generator for Pascal</div>
         <h1>Compilador Pascal</h1>
         <nav class="nav-tabs">
-            <button type="button" id="btn-tab-simulador" class="nav-tab active" onclick="switchTab('simulador', this)">🚀 Simulador TAC</button>
-            <button type="button" id="btn-tab-manual" class="nav-tab" onclick="switchTab('manual', this)">📖 Manual</button>
-            <button type="button" id="btn-tab-about" class="nav-tab" onclick="switchTab('about', this)">🐧 Sobre nosotros</button>
+            <button type="button" id="btn-tab-simulador" class="nav-tab active" onclick="switchTab('simulador', this)">Simulador TAC</button>
+            <button type="button" id="btn-tab-manual" class="nav-tab" onclick="switchTab('manual', this)">Manual</button>
+            <button type="button" id="btn-tab-about" class="nav-tab" onclick="switchTab('about', this)">Sobre nosotros</button>
         </nav>
     </header>
 
@@ -581,11 +581,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="main-grid">
                 <div class="panel">
                     <div class="panel-header">
-                        <span class="panel-title">🛰️ Área de carga de codigo</span>
+                        <span class="panel-title">Área de carga de codigo</span>
                         <div style="display: flex; gap: 0.5rem;">
                             <input type="file" id="import_file" accept=".pas" style="display: none;">
-                            <button type="button" class="btn-action" onclick="document.getElementById('import_file').click()">📂 Importar</button>
-                            <button type="submit" class="btn-action btn-compile">⚡ COMPILAR</button>
+                            <button type="button" class="btn-action" onclick="document.getElementById('import_file').click()">Importar</button>
+                            <button type="submit" class="btn-action btn-compile">COMPILAR</button>
                         </div>
                     </div>
                     <textarea name="source_code" id="source_code" spellcheck="false"><?php echo htmlspecialchars($sourceCode ?: $defaultCode); ?></textarea>
@@ -593,7 +593,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="panel">
                     <div class="panel-header">
-                        <span class="panel-title">☄️ Código en 3 direcciones</span>
+                        <span class="panel-title">Código en 3 direcciones</span>
                         <span id="instr-count" class="badge bg-dark border border-secondary" style="font-size:0.6rem;">0</span>
                     </div>
                     <div class="output-container" id="tac-display">
@@ -609,10 +609,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php echo $tacOutput ? 'Compilación exitosa. Use los controles para explorar la generación.' : 'Esperando compilación...'; ?>
                 </div>
                 <div class="action-btns">
-                    <button type="button" class="btn-action" id="btn-show-all" <?php echo !$tacOutput ? 'disabled' : ''; ?>>🛸 Completo</button>
-                    <button type="button" class="btn-action" id="btn-play" <?php echo !$tacOutput ? 'disabled' : ''; ?>>▶ Auto</button>
-                    <button type="button" class="btn-action" id="btn-prev" <?php echo !$tacOutput ? 'disabled' : ''; ?>>⬅ Atrás</button>
-                    <button type="button" class="btn-action" id="btn-next" <?php echo !$tacOutput ? 'disabled' : ''; ?>>Adelante ➡</button>
+                    <button type="button" class="btn-action" id="btn-show-all" <?php echo !$tacOutput ? 'disabled' : ''; ?>>Completo</button>
+                    <button type="button" class="btn-action" id="btn-play" <?php echo !$tacOutput ? 'disabled' : ''; ?>>Auto</button>
+                    <button type="button" class="btn-action" id="btn-prev" <?php echo !$tacOutput ? 'disabled' : ''; ?>>Atrás</button>
+                    <button type="button" class="btn-action" id="btn-next" <?php echo !$tacOutput ? 'disabled' : ''; ?>>Adelante</button>
                     <button type="button" class="btn-action" id="btn-reset" <?php echo !$tacOutput ? 'disabled' : ''; ?>>↺ Reset</button>
                 </div>
             </div>
@@ -637,7 +637,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </p>
                 <div class="print-hide" style="margin-top: 2rem; text-align: center;">
                     <button type="button" class="btn-action" onclick="window.print()" style="background: var(--accent); color: var(--bg-space); padding: 1rem 2rem; font-size: 1.1rem; border: none; cursor: pointer; border-radius: 0.6rem; font-weight: bold; box-shadow: 0 0 20px rgba(216, 150, 255, 0.3);">
-                        🖨️ Guardar manual en PDF
+                        Guardar manual en PDF
                     </button>
                 </div>
             </div>
@@ -663,15 +663,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p>El backend de este generador sigue un diseño modular basado en el patrón Visitor para <b>recorrer</b> el Árbol de Sintaxis Abstracta (AST):</p>
                 <div class="arch-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
                     <div class="arch-panel" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 0.8rem;">
-                        <h4 style="color: var(--accent); margin-top: 0;">🧠 AST Walker</h4>
+                        <h4 style="color: var(--accent); margin-top: 0;">AST Walker</h4>
                         <p style="font-size: 0.9rem;">Realiza un recorrido DFS Postorden. Procesa los hijos (operandos) antes que el padre (operador), asegurando la precedencia correcta de las operaciones.</p>
                     </div>
                     <div class="arch-panel" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 0.8rem;">
-                        <h4 style="color: var(--accent); margin-top: 0;">🏷️ Manager System</h4>
+                        <h4 style="color: var(--accent); margin-top: 0;">Manager System</h4>
                         <p style="font-size: 0.9rem;"><b>TempManager:</b> Gestiona `t1, t2...` con rastro de tipos.<br><b>LabelManager:</b> Genera etiquetas `L1, L2...` únicas.</p>
                     </div>
                     <div class="arch-panel" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 0.8rem; grid-column: span 2;">
-                        <h4 style="color: var(--accent); margin-top: 0;">⚡ Peephole Optimizer</h4>
+                        <h4 style="color: var(--accent); margin-top: 0;">Peephole Optimizer</h4>
                         <p style="font-size: 0.9rem;">Realiza un post-procesamiento para eliminar etiquetas huérfanas y aplicar <i>Jump Threading</i>, redirigiendo saltos indirectos al destino final para un TAC más compacto.</p>
                     </div>
                 </div>
@@ -782,7 +782,7 @@ L_END:
                 </div>
 
                 <div style="background: rgba(216, 150, 255, 0.1); border: 1px solid var(--accent); padding: 1rem; border-radius: 0.5rem; margin-top: 1.5rem;">
-                    <strong style="color: var(--accent);">✨ Optimización de mirilla (Peephole Optimization):</strong>
+                    <strong style="color: var(--accent);">Optimización de mirilla (Peephole Optimization):</strong>
                     <p style="font-size: 0.9rem; color: var(--text-sec); margin-top: 0.5rem;">
                         Aunque estas plantillas son el estándar teórico, nuestro sistema cuenta con un motor de optimización que analiza el TAC final. Si detecta un <code>goto</code> a una etiqueta que inmediatamente realiza otro salto (común al final de bucles o condicionales), aplicará <strong>Jump Threading</strong> para saltar directamente al destino final, eliminando etiquetas redundantes y haciendo el código un 20% más eficiente.
                     </p>
@@ -857,7 +857,7 @@ L_END:
                     <p style="font-size: 0.9rem; color: var(--text-sec);">Existen tres formas de cargar su código Pascal:</p>
                     <ul style="font-size: 0.85rem; color: var(--text-sec); line-height: 1.6;">
                         <li><strong>Escritura directa:</strong> El editor cuenta con resaltado de sintaxis para facilitar la escritura manual.</li>
-                        <li><strong>Carga dinámica:</strong> Utilice el botón <code>📂 Importar</code> para leer archivos <code>.pas</code> directamente desde su sistema local.</li>
+                        <li><strong>Carga dinámica:</strong> Utilice el botón <code>Importar</code> para leer archivos <code>.pas</code> directamente desde su sistema local.</li>
                         <li><strong>Plantillas de prueba:</strong> El sistema incluye ejemplos predefinidos.</li>
                     </ul>
                     <!-- VISTA DEL SIMULADOR 1 -->
@@ -868,17 +868,17 @@ L_END:
                         &nbsp;&nbsp;x := ((a*b)+(c-d))/(e+f);<br>
                         <span style="color: var(--color-keyword);">end</span>.<br>
                         <div style="text-align: right; margin-top: 0.5rem;">
-                            <span style="background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem; font-weight: bold;">⚡ COMPILAR</span>
+                            <span style="background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem; font-weight: bold;">COMPILAR</span>
                         </div>
                     </div>
                 </div>
 
                 <div style="margin-top: 1.5rem;">
                     <h4 style="color: var(--accent); margin-bottom: 0.5rem;">Paso 2: procesamiento y compilación.</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-sec);">Al presionar <code>⚡ COMPILAR</code>, el motor ejecuta el pipeline completo. Si el código tiene errores, el sistema mostrará un panel de advertencias. <strong>Aun con advertencias, el sistema intentará generar el código intermedio.</strong></p>
+                    <p style="font-size: 0.9rem; color: var(--text-sec);">Al presionar <code>COMPILAR</code>, el motor ejecuta el pipeline completo. Si el código tiene errores, el sistema mostrará un panel de advertencias. <strong>Aun con advertencias, el sistema intentará generar el código intermedio.</strong></p>
                     <!-- VISTA STATUS -->
                     <div class="manual-code-view" style="background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; color: #4ade80; padding: 0.5rem; text-align: center; border-radius: 0.5rem; font-size: 0.85rem; margin-top: 0.8rem; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
-                       🚀 ¡Compilación exitosa!
+                       ¡Compilación exitosa!
                     </div>
                 </div>
 
@@ -889,7 +889,7 @@ L_END:
                     <!-- VISTA DEL SIMULADOR CONSOLA -->
                     <div class="manual-code-view" style="background: rgba(0,0,0,0.6); padding: 1.5rem; border: 1px solid var(--border); border-radius: 0.6rem; margin: 1rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; box-shadow: inset 0 0 20px rgba(0,0,0,0.8);">
                         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-                             <span style="color: var(--accent);">☄️ Código en 3 direcciones</span>
+                             <span style="color: var(--accent);">Código en 3 direcciones</span>
                              <span style="background: #333; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; color: white;">8 instr</span>
                         </div>
                         <span style="color: var(--text-muted);">// Main Entry Point</span><br>
@@ -900,26 +900,26 @@ L_END:
                         <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.3rem;">...</div>
                         
                         <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem; opacity: 0.8; justify-content: flex-end; flex-wrap: wrap;">
-                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">🛸 Completo</span>
-                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">▶ Auto</span>
-                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">⬅ Atrás</span>
-                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">Adelante ➡</span>
+                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">Completo</span>
+                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">Auto</span>
+                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">Atrás</span>
+                            <span style="border: 1px solid var(--accent); background: rgba(216, 150, 255, 0.05); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.75rem;">Adelante</span>
                         </div>
                     </div>
 
                     <p style="font-size: 0.9rem; color: var(--text-sec);">Puede elegir entre tres opciones de control manual o automatizado:</p>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
                         <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(216, 150, 255, 0.1);">
-                            <strong style="color: white; display: block; margin-bottom: 5px;">🕹️ Modo manual</strong>
+                            <strong style="color: white; display: block; margin-bottom: 5px;">Modo manual</strong>
                             <p style="font-size: 0.8rem;">Use los botones <strong>Adelante</strong> y <strong>Atrás</strong> para avanzar una instrucción a la vez. Ideal para entender la descomposición de expresiones.</p>
                         </div>
                         <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(216, 150, 255, 0.1);">
-                            <strong style="color: white; display: block; margin-bottom: 5px;">🎬 Modo automático</strong>
-                            <p style="font-size: 0.8rem;">El botón <strong>▶ Auto</strong> reproduce la generación con un delay de 500ms. Permite observar el "burbujeo" de la recursividad en vivo.</p>
+                            <strong style="color: white; display: block; margin-bottom: 5px;">Modo automático</strong>
+                            <p style="font-size: 0.8rem;">El botón <strong>Auto</strong> reproduce la generación con un delay de 500ms. Permite observar el "burbujeo" de la recursividad en vivo.</p>
                         </div>
                         <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(216, 150, 255, 0.1);">
-                            <strong style="color: white; display: block; margin-bottom: 5px;">🏁 Modo instantáneo</strong>
-                            <p style="font-size: 0.8rem;">El botón <strong>🛸 Completo</strong> despliega todas las instrucciones de golpe, útil para análisis rápidos de flujos extensos.</p>
+                            <strong style="color: white; display: block; margin-bottom: 5px;">Modo instantáneo</strong>
+                            <p style="font-size: 0.8rem;">El botón <strong>Completo</strong> despliega todas las instrucciones de golpe, útil para análisis rápidos de flujos extensos.</p>
                         </div>
                     </div>
                 </div>
@@ -957,7 +957,7 @@ L_END:
             
             <div style="text-align: right; margin-bottom: 2rem;">
                 <span style="font-family: 'Outfit', sans-serif; font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; background: rgba(216, 150, 255, 0.1); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border);">
-                    Desarrolladores Penguin 🐧
+                    Desarrolladores Penguin
                 </span>
             </div>
             
@@ -969,7 +969,7 @@ L_END:
 
                 <!-- Bloque Central: Info y Grid -->
                 <div style="flex: 1; max-width: 800px; text-align: center;">
-                    <h2 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Equipo Penguin 🐧</h2>
+                    <h2 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Equipo Penguin</h2>
                     <p style="color: var(--text-sec); margin-bottom: 2.5rem; line-height: 1.6; font-size: 1.2rem;">
                         Estudiantes de Ingeniería en Sistemas Computacionales<br>
                         <span style="color: var(--text-muted); font-size: 1rem;">Instituto Tecnológico Superior de Valladolid (ITSVA)</span>
@@ -1009,7 +1009,7 @@ L_END:
     </div>
 
     <footer style="text-align: center; margin-top: 1rem; padding: 1rem; color: rgba(216, 150, 255, 0.3); font-size: 0.75rem; border-top: 1px solid rgba(216, 150, 255, 0.1);">
-        Desarrollado por el equipo Penguin <span style="font-size: 1rem; vertical-align: middle;">🐧</span><br>
+        Desarrollado por el equipo Penguin <br>
         &copy; Copyright <?php echo date('Y'); ?>
     </footer>
 
@@ -1240,7 +1240,7 @@ L_END:
             if (currentIdx >= tacData.length - 1) reset();
             autoScroll = true;
             const btn = document.getElementById('btn-play');
-            btn.innerHTML = "⏸ Pausa";
+            btn.innerHTML = "Pausa";
             btn.style.color = "var(--highlight)";
             playInterval = setInterval(step, 500);
         }
@@ -1250,7 +1250,7 @@ L_END:
             playInterval = null;
             const btn = document.getElementById('btn-play');
             if (btn) {
-                btn.innerHTML = "▶ Auto";
+                btn.innerHTML = "Auto";
                 btn.style.color = "";
             }
         }
