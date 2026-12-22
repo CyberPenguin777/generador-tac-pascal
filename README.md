@@ -2,11 +2,13 @@
 
 Una expresión como `a + b * c` se divide en operaciones sencillas. El generador guarda primero el producto en una variable temporal y después lo suma a `a`. Así se puede seguir el orden de evaluación que emplea un compilador.
 
-![Compilación de un programa Pascal en el simulador](capturas/vista.png)
+[Probar el generador de código](https://generador-tac-pascal.onrender.com/)
 
-## Demostración en Render
+[![Compilación de un programa Pascal en el simulador](capturas/vista.png)](https://generador-tac-pascal.onrender.com/)
 
-Crea un servicio web desde este repositorio y selecciona Docker. El contenedor sirve la aplicación con Apache en el puerto 80.
+## Disponibilidad de la demo
+
+La primera carga puede tardar cerca de un minuto si el servicio ha estado inactivo.
 
 ## Ejecución local
 
