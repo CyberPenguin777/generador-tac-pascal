@@ -4,7 +4,7 @@ Una expresión como `a + b * c` se divide en operaciones sencillas. El generador
 
 [Probar el generador de código](https://generador-tac-pascal.onrender.com/)
 
-[![Compilación de un programa Pascal en el simulador](capturas/vista.png)](https://generador-tac-pascal.onrender.com/)
+[![Compilación de un programa Pascal en el simulador](capturas/compilacion-pascal.png)](https://generador-tac-pascal.onrender.com/)
 
 ## Disponibilidad de la demo
 
