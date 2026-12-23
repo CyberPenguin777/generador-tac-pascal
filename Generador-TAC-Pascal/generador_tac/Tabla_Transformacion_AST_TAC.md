@@ -1,291 +1,60 @@
-# Guía de Implementación: Transformación de AST a TAC (Pascal)
+# Correspondencia entre nodos del árbol y código TAC
 
-## 1. Introducción
+El campo `type` de cada nodo indica cómo interpretarlo. Los nombres de la primera columna coinciden con [NodeTypes.php](tac-generator/nodes/NodeTypes.php). Los números de temporales y etiquetas dependen de las instrucciones que ya se hayan emitido.
 
-Este documento técnico sirve como **guía y mapa de implementación** para el equipo de desarrollo encargado de construir el generador de Código en Tres Direcciones (TAC) estructurado para el compilador de Pascal.
+## Programa y expresiones
 
-El objetivo central de esta guía es definir de manera lógica e irrefutable **cómo cada tipo de nodo presente en el Árbol Sintáctico Abstracto (AST)** debe ser traducido y emitido como instrucciones TAC equivalentes.
+| Nodo | Datos de entrada | Traducción |
+| --- | --- | --- |
+| `Program` | `functions` y `body` | Las subrutinas preceden a `main:`. El bloque principal empieza con `BeginFunc` y termina con `End`. |
+| `Block` | `statements` | Se recorre cada sentencia en el orden del bloque. |
+| `Assignment` | `identifier` y `expression` | Se calcula la expresión y se copia el resultado, por ejemplo `x = t1`. |
+| `Identifier` | `name` | Se usa el nombre directamente. |
+| `Literal` | `value` y `data_type` | Los booleanos se representan con `1` o `0`. El texto se escribe entre comillas dobles. |
+| `ArrayAccess` | `name` e `index` | Una lectura con índice simple se representa como `datos[i]`. |
+| `BinaryOp` | `left`, `operator` y `right` | Una operación como `a mod b` produce `t1 = a % b`. |
+| `UnaryOp` | `operator` y `operand` | `-x` produce `t1 = - x`. Para `not listo` se compara `listo` con cero. |
 
-El generador debe utilizar estrictamente las siguientes herramientas para cumplir con el formato:
-*   **Variables Temporales:** (`t1`, `t2`, `t3`, etc.) que actuarán como almacenamiento intermedio para evaluar partes de expresiones.
-*   **Etiquetas lógicas:** (`L1`, `L2`, `L3`, etc.) que definirán puntos de salto para el control de flujo.
-*   **Instrucciones de tres direcciones:** Formato universal tipo tupla donde ninguna instrucción excede tres operandos y una operación.
+## Comparaciones y lógica
 
----
-
-## 2. Catálogo de Nodos y Transformación a TAC
-
-A continuación se detalla cómo se procesa cada tipo de nodo específico del AST para generar código intermedio. La siguiente taxonomía lista el esquema lógico que el implementador de PHP debe respetar de acuerdo al tipo del elemento parseado:
-
-### 1 Program
-Representa el programa completo, que funje como la raíz del AST original.
-*   **Ejemplo Pascal:**
-    ```pascal
-    program ejemplo;
-    begin
-       x := 1;
-    end.
-    ```
-*   **Traducción TAC:** No genera código TAC directamente, solamente evalúa su contenido e inicia el recorrido del AST hacia sus bloques internos.
-
----
-
-### 2 Block
-Representa un bloque de sentencias (típicamente encuadrado entre `begin` y `end`).
-*   **Ejemplo Pascal:**
-    ```pascal
-    begin
-       sentencia1;
-       sentencia2;
-    end
-    ```
-*   **Traducción TAC:** Simplemente se debe iterar y ejecutar el algoritmo de evaluación invocando cada sentencia hija en orden secuencial.
-
----
-
-### 3 Assignment (Asignación)
-Nodo de asignación para depositar valores evaluables dentro de identificadores/variables.
-*   **Ejemplo Pascal:**
-    ```pascal
-    x := a + b;
-    ```
-*   **Traducción TAC:**
-    ```text
-    t1 = a + b
-    x = t1
-    ```
-
----
-
-### 4 Variable
-El uso directo e instanciado de una referencia en operaciones atómicas.
-*   **Ejemplo Pascal:**
-    ```pascal
-    x
-    ```
-*   **Traducción TAC:** No genera instrucción TAC per se. Al evaluarse, este nodo solamente retorna su propio nombre o lexema (`x`) hacia afuera.
-
----
-
-### 5 Constant (Constantes)
-Cualquier tipo de primitivos fijos nativos de Pascal, englobando números, lógicos o cadena de texto (strings).
-*   **Ejemplo Pascal:**
-    ```pascal
-    5
-    true
-    'a'
-    ```
-*   **Traducción TAC:** No genera instrucción TAC directamente explícita. Solo devuelve su valor (ej. el literal `5`, `1/0` para booleanos, o texto `'a'`).
-
----
-
-### 6 Binary Operation (Operaciones binarias)
-Nodos matemáticos operables hacia un par, como suma, resta, multiplicación, división y módulo.
-*   **Ejemplos Pascal:**
-    ```pascal
-    a + b
-    a - b
-    a * b
-    a / b
-    a mod b
-    ```
-*   **Traducción TAC esperada:**
-    ```text
-    t1 = a + b
-    ```
-*   **Algoritmo Conceptual:**
-    ```pascal
-    left = generate(node.left)
-    right = generate(node.right)
-    t = newTemp()
-    emit(t = left op right)
-    ```
-
----
-
-### 7 Relational Operation (Comparaciones)
-Comparadores relacionales limitativos, vitales en expresiones analizadas que devuelven resultados booleanos resolubles.
-*   **Ejemplos Pascal:**
-    ```pascal
-    a < b
-    a <= b
-    a > b
-    a >= b
-    a = b
-    a <> b
-    ```
-*   **Traducción TAC:**
-    ```text
-    t1 = a < b
-    ```
-*(Nota: El motor TAC produce y utiliza este temporal como un valor booleano usable en saltos como `IfZ`).*
-
----
-
-### 8 Logical Operation (Operadores lógicos)
-Evaluación e intersección de lógicas condicionales.
-*   **Ejemplos Pascal:**
-    ```pascal
-    a and b
-    a or b
-    ```
-*   **Traducción TAC:**
-    ```text
-    t1 = a and b
-    ```
-
----
-
-### 9 UnaryOp (Operadores Unarios)
-Operaciones que se aplican sobre un solo operando, como negaciones aritméticas o lógicas.
-*   **Ejemplo Pascal:**
-    ```pascal
-    not a
-    ```
-*   **Traducción TAC:**
-    ```text
-    t1 = not a
-    ```
-
----
-
-### IF
-Evaluación condicional que forzará el desvío si no se cumple el requisito interno (cero/negativo).
-*   **Ejemplo Pascal:**
-    ```pascal
-    if a < b then
-       x := 1;
-    ```
-*   **Traducción TAC:**
-    ```text
-    t1 = a < b
-    IfZ t1 goto L1
-    x = 1
-    L1:
-    ```
-
----
-
-### 11 IF ELSE
-Variación del condicional con ramificación paralela y mutuamente excluyente.
-*   **Ejemplo Pascal:**
-    ```pascal
-    if a < b then
-       x := 1
-    else
-       x := 2;
-    ```
-*   **Traducción TAC:**
-    ```text
-    t1 = a < b
-    IfZ t1 goto L1
-    x = 1
-    goto L2
-    L1:
-    x = 2
-    L2:
-    ```
-
----
-
-### 12 WHILE
-Algoritmo cíclico recurrente por desvío incondicional final que requiere de dos etiquetas independientes.
-*   **Ejemplo Pascal:**
-    ```pascal
-    while a < 10 do
-       a := a + 1;
-    ```
-*   **Traducción TAC:**
-    ```text
-    L1:
-    t1 = a < 10
-    IfZ t1 goto L2
-    t2 = a + 1
-    a = t2
-    goto L1
-    L2:
-    ```
-
----
-
-### 13 FOR
-Estructura iterativa definida mediante un contador. Se mapea mediante control posicional y saltos evaluables simulando un bucle While interno.
-*   **Ejemplo Pascal:**
-    ```pascal
-    for i := 1 to 10 do
-       x := x + 1;
-    ```
-*   **Traducción TAC:**
-    ```text
-    i = 1
-    L1:
-    t1 = i <= 10
-    IfZ t1 goto L2
-    t2 = x + 1
-    x = t2
-    t3 = i + 1
-    i = t3
-    goto L1
-    L2:
-    ```
-
----
-
-### 14 Procedure / Function Call
-Manejo de saltos en memoria hacia subrutinas declaradas en el código usando la pila de parámetros y el invocador.
-
-*   **Ejemplo Pascal:**
-    ```pascal
-    x := suma(a,b);
-    ```
-*   **Traducción TAC:**
-    ```text
-    PushParam a
-    PushParam b
-    t1 = Call suma
-    x = t1
-    ```
-
-*   **Si es llamada a Procedimiento (Sin variable de retorno):**
-    ```text
-    PushParam a
-    Call imprimir
-    ```
-
----
-
-## 5. Reglas Generales de Generación TAC
-
-El equipo de implementación deberá asegurar el cumplimiento de las siguientes directivas bajo estricta rigurosidad en su desarrollo PHP:
-
-1.  **Aislamiento de Operaciones:** Cada operación binaria o unaria compleja *siempre* produce obligatoriamente una nueva variable temporal (Ej: si `z := x + y`, se generará primero `t1 = x + y` y ulteriormente `z = t1`). 
-2.  **Evaluación Ascendente:** Para asegurar el respeto lógico-matemático (jerarquías), el algoritmo que navega el árbol (AST) usará un **recorrido postorden**. Esto evalúa a los hijos antes que el padre (izquierdas, derivas, lógicas).
-3.  **Encapsulado de Saltos Controlados:** El gestor de Etiquetas debe crear marcas atómicas globales (`LX`) a nivel clase que nunca colisionen bajo otros bloques a la hora de inyectar saltos condicionales.
-
----
-
-## 6. Ejemplo Completo de Transformación Práctica
-
-Observa detenidamente la compilación nativa en conjunto de un bloque estructurado intermedio, manejando condicionales, bloques aritméticos abstractos y resolución de variables en cascada.
-
-**Representación Pascal (AST Raíz):**
-```pascal
-if a < b then
-   x := a + b * c
-else
-   x := 0;
-```
-
-**Flujo Postorden Mapeado y Compilado a TAC:**
+El [ejercicio 3](Ejercicios/ejercicio_03.pas) combina varias comparaciones. La expresión `a >= b` se descompone en dos pruebas. Basta con que una sea verdadera.
 
 ```text
-t1 = a < b
-IfZ t1 goto L1
-t2 = b * c
-t3 = a + t2
-x = t3
-goto L2
-L1:
-x = 0
-L2:
+t1 = a > b
+t2 = a == b
+t3 = t1 || t2
 ```
+
+Para `a <= b` se combinan las pruebas de menor e igual. Para `a <> b` se combinan menor y mayor. El operador `and` se escribe `&&` y `or` se representa con dos barras verticales. La igualdad se escribe `==` para distinguirla de una asignación.
+
+## Control de flujo
+
+| Nodo | Traducción |
+| --- | --- |
+| `IfStatement` | `IfZ` salta a la rama `else` cuando la condición es falsa. Si falta esa rama, salta al final. |
+| `WhileStatement` | Una etiqueta marca la prueba. Un salto vuelve a ella después del cuerpo. |
+| `ForStatement` | Se inicializa el contador y se comprueba el límite antes de cada vuelta. Con `to` se usa `<=` y se suma uno. Con `downto` se usa `>=` y se resta uno. |
+
+El recorrido de `ForStatement` genera directamente la comparación del límite. Por eso puede aparecer `<=` en la cabecera de un ciclo aunque una comparación escrita en una expresión se descomponga en varias instrucciones.
+
+## Subrutinas y operaciones de entrada y salida
+
+| Nodo | Traducción |
+| --- | --- |
+| `FunctionDecl` y `ProcedureDecl` | El nombre identifica la entrada. El cuerpo queda entre `BeginFunc` y `EndFunc`. La función añade `Return`. |
+| `FunctionCall` | El resultado de `LCall` se guarda en un temporal. |
+| `ProcedureCall` | Se emite `LCall` sin guardar un resultado. |
+| `WriteStatement` | La salida se dirige a `_PrintInt` o `_PrintString` según el argumento que reconoce el generador. |
+| `ReadStatement` | Se pasan los nombres de destino y se emite `Call` con la rutina de lectura. |
+
+En el [ejercicio 10](Ejercicios/ejercicio_10.pas), `r := suma(5, 3)` produce este fragmento dentro del bloque principal.
+
+```text
+PushParam 3
+PushParam 5
+t2 = LCall suma
+PopParams 8
+r = t2
+```
+
+La llamada coloca los argumentos en la pila en orden inverso. El generador cuenta cuatro bytes por argumento, de ahí el 8 de `PopParams`. El temporal `t1` ya se usó en el cuerpo de `suma`. El siguiente, `t2`, recibe el valor que devuelve la función.

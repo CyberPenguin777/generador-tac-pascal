@@ -8,13 +8,29 @@ Una expresión como `a + b * c` se divide en operaciones sencillas. El generador
 
 [Ver el ejemplo en modo claro](capturas/modo-claro.png)
 
-## Disponibilidad de la demo
+Si el servicio lleva un tiempo inactivo, la primera carga puede tardar cerca de un minuto.
 
-La primera carga puede tardar cerca de un minuto si el servicio ha estado inactivo.
+## Primera compilación
+
+Abre el simulador y pulsa **Compilar**. Elige **Completo** para ver la salida. Al seleccionar una instrucción, el editor resalta la línea de Pascal que la originó. Varias instrucciones pueden corresponder a una sola línea.
+
+Para estudiar el orden de las operaciones, importa el [ejercicio 1](Generador-TAC-Pascal/generador_tac/Ejercicios/ejercicio_01.pas) y avanza con **Adelante**. Compara tu recorrido con la [salida comentada](Generador-TAC-Pascal/README.md).
+
+El simulador genera código intermedio. Los controles recorren las instrucciones en el orden en que aparecen, incluso si un salto omitiría algunas al ejecutar el programa. Si aparece un error semántico, corrígelo antes de interpretar el resultado.
 
 ## Ejecución local
 
-Desde la raíz del repositorio, inicia PHP 8 con `php -S 127.0.0.1:8000 -t Generador-TAC-Pascal`. Abre [el simulador](http://127.0.0.1:8000/) y carga un [ejercicio de Pascal](Generador-TAC-Pascal/generador_tac/Ejercicios/ejercicio_01.pas). Compara cada instrucción con la [estructura del generador](Generador-TAC-Pascal/README.md).
+Con PHP 8 instalado, ejecuta este comando desde la raíz del repositorio.
+
+```sh
+php -S 127.0.0.1:8000 -t Generador-TAC-Pascal
+```
+
+Abre [el simulador local](http://127.0.0.1:8000/). La pestaña **Manual** incluye un ejemplo con una compra y permite guardar la guía en PDF.
+
+## Documentación técnica
+
+La [guía de transformación](Generador-TAC-Pascal/generador_tac/Tabla_Transformacion_AST_TAC.md) relaciona cada construcción de Pascal con su salida. Para modificar el generador, consulta las [notas de mantenimiento](Generador-TAC-Pascal/generador_tac/PROJECT_BRAIN.md).
 
 ## Equipo Penguin
 
