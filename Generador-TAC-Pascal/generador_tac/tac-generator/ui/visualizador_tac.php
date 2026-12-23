@@ -267,7 +267,7 @@ PopParams 4</code></pre>
 
             <div>
                 <p>Docente: Maestro José Leonel Pech May</p>
-                <p>Ingeniería en Sistemas Computacionales · 6° "C"</p>
+                <p>Ingeniería en Sistemas Computacionales<br>6° "C"</p>
             </div>
         </div>
     </div>

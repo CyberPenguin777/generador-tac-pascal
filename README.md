@@ -4,11 +4,11 @@ Una expresión como `a + b * c` se divide en operaciones sencillas. El generador
 
 [Probar el generador de código](https://generador-tac-pascal.onrender.com/)
 
+Tras un periodo de inactividad, Render puede tardar cerca de un minuto en iniciar la aplicación. Deja la pestaña abierta mientras carga.
+
 [![Compilación de un programa Pascal en el simulador](capturas/compilacion-pascal.png)](https://generador-tac-pascal.onrender.com/)
 
 [Ver el ejemplo en modo claro](capturas/modo-claro.png)
-
-Si el servicio lleva un tiempo inactivo, la primera carga puede tardar cerca de un minuto.
 
 ## Primera compilación
 
