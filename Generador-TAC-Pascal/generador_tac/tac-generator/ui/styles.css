@@ -7,6 +7,42 @@
   --ink: #eef2f6;
   --code: #11171d;
   --highlight: #ffcc84;
+  --page: #161c23;
+  --button: #28323d;
+  --hover: #374656;
+  --stroke: #465361;
+  --on-accent: #102721;
+  --action-hover: #a8efdd;
+  --source: #dfe9f3;
+  --error: #ffaca3;
+  --row: #202e39;
+  --selected: #263e49;
+  --number: #92a1b1;
+  --keyword: #99caff;
+  --operator: #f5aeae;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --accent: #086854;
+  --ink: #192735;
+  --surface: #fff;
+  --line: #ccd6dd;
+  --muted: #506172;
+  --code: #f4f7f9;
+  --highlight: #904900;
+  --page: #f1f4f6;
+  --button: #f3f6f8;
+  --hover: #e1e9ed;
+  --stroke: #acbbc6;
+  --on-accent: #ffffff;
+  --action-hover: #055442;
+  --source: #203141;
+  --error: #ad2c20;
+  --row: #eaf2f6;
+  --selected: #d0e9ed;
+  --number: #526472;
+  --keyword: #165991;
+  --operator: #a53142;
 }
 * {
   box-sizing: border-box;
@@ -14,7 +50,7 @@
 body {
   margin: auto;
   width: min(1240px, 94%);
-  background: #161c23;
+  background: var(--page);
   color: var(--ink);
   font:
     15px/1.55 system-ui,
@@ -52,14 +88,14 @@ button {
   font: inherit;
   font-size: 14px;
   color: inherit;
-  background: #28323d;
-  border: 1px solid #465361;
+  background: var(--button);
+  border: 1px solid var(--stroke);
   border-radius: 5px;
   padding: 7px 14px;
   cursor: pointer;
 }
 button:hover {
-  background: #374656;
+  background: var(--hover);
 }
 button:disabled {
   opacity: 0.5;
@@ -86,12 +122,12 @@ button:disabled {
 }
 .btn-compile {
   background: var(--accent);
-  color: #102721;
+  color: var(--on-accent);
   font-weight: 650;
   border-color: var(--accent);
 }
 .btn-compile:hover {
-  background: #a8efdd;
+  background: var(--action-hover);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -112,7 +148,7 @@ textarea,
 .output-container,
 pre {
   background: var(--code);
-  color: #dfe9f3;
+  color: var(--source);
   font:
     15px/22px "Liberation Mono",
     monospace;
@@ -183,7 +219,7 @@ footer {
 }
 .status-bar.error,
 .status-bar.warning {
-  color: #ffb09f;
+  color: var(--error);
 }
 .main-grid {
   display: grid;
@@ -228,7 +264,7 @@ textarea,
 }
 .tac-line::before {
   content: counter(step, decimal-leading-zero);
-  color: #92a1b1;
+  color: var(--number);
   display: inline-block;
   width: 4ch;
 }
@@ -236,10 +272,10 @@ textarea,
   visibility: visible;
 }
 .tac-line:hover {
-  background: #202e39;
+  background: var(--row);
 }
 .tac-line.active {
-  background: #263e49;
+  background: var(--selected);
 }
 .tac-separator {
   display: block;
@@ -252,10 +288,10 @@ textarea,
   color: var(--accent);
 }
 .tac-keyword {
-  color: #99caff;
+  color: var(--keyword);
 }
 .tac-op {
-  color: #f5aeae;
+  color: var(--operator);
 }
 .explain-box {
   flex: 1 1 310px;
@@ -273,24 +309,6 @@ textarea,
   max-width: 940px;
   margin: auto;
   overflow-wrap: anywhere;
-}
-.manual-section {
-  margin-top: 36px;
-  border-top: 1px solid var(--line);
-}
-.manual-code-view {
-  background: var(--code);
-  padding: 14px;
-  font-family: monospace;
-}
-.manual-code-view div {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.manual-table {
-  display: block;
-  overflow: auto;
 }
 #tab-about {
   text-align: center;
@@ -330,37 +348,92 @@ textarea,
     gap: 6px;
   }
 }
+
+#theme-toggle {
+  min-width: 120px;
+}
+#tab-manual {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#tab-manual h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+#tab-manual h2 {
+  margin-top: 1.6em;
+  font-size: 21px;
+}
+#tab-manual h3 {
+  font-size: 17px;
+}
+#tab-manual code {
+  font-family: "Liberation Mono", monospace;
+  font-size: 0.95em;
+}
+#tab-manual a {
+  text-decoration: underline;
+}
+@page {
+  size: A4;
+  margin: 18mm 20mm;
+}
 @media print {
+  :root {
+    color-scheme: light;
+  }
   header,
   footer,
-  .print-hide {
+  .print-hide,
+  body > a {
     display: none;
   }
   body,
+  #tab-manual,
   #tab-manual .panel,
-  pre,
-  th,
-  .manual-code-view {
-    width: 100%;
+  body > .panel,
+  #tab-manual pre {
     background: white;
-    color: black;
-    border: none;
+    color: #172532;
+    width: 100%;
+    max-width: none;
     padding: 0;
     overflow: visible;
+    border: none;
+    font:
+      11pt/1.45 Arial,
+      sans-serif;
   }
-  h2,
-  h3,
-  h4 {
-    break-after: avoid;
-  }
-  pre,
-  tr {
+  #tab-manual pre {
+    padding: 10px 14px;
+    background: #f0f4f6;
+    white-space: pre-wrap;
     break-inside: avoid;
   }
-  pre {
-    white-space: pre-wrap;
+  #tab-manual a {
+    color: #086854;
   }
-  .manual-table {
-    display: table;
+  #tab-manual h1 {
+    font-size: 21pt;
+  }
+  #tab-manual h2 {
+    font-size: 15pt;
+    margin: 16pt 0 6pt;
+  }
+  #tab-manual h3 {
+    font-size: 12pt;
+    margin: 12pt 0 4pt;
+  }
+  #tab-manual p {
+    margin: 6pt 0;
+  }
+  #tab-manual section + section {
+    break-before: page;
+  }
+  #tab-manual section > :first-child {
+    margin-top: 0;
+  }
+  #tab-manual.active {
+    display: block !important;
   }
 }

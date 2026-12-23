@@ -103,6 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generador de código de tres direcciones para Pascal</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -113,6 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="button" id="btn-tab-simulador" class="nav-tab active" onclick="switchTab('simulador', this)">Simulador TAC</button>
             <button type="button" id="btn-tab-manual" class="nav-tab" onclick="switchTab('manual', this)">Manual</button>
             <button type="button" id="btn-tab-about" class="nav-tab" onclick="switchTab('about', this)">Sobre nosotros</button>
+            <button type="button" id="theme-toggle"></button>
         </nav>
     </header>
 
@@ -164,333 +166,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </div>
 
-    <!-- Tab Content: Manual -->
     <div id="tab-manual" class="tab-content">
-        <div class="panel">
-            
-            <!-- Header del Manual (Visible en Web) -->
-            <div class="manual-header">
-                <h1 class="manual-title">
-                    Manual técnico de usuario
-                </h1>
-                <p class="manual-subtitle">
-                    Generador de Código Intermedio (TAC) para el lenguaje Pascal.
-                </p>
-                <div class="print-hide">
-                    <button type="button" class="btn-action" onclick="window.print()">
-                        Guardar manual en PDF
-                    </button>
-                </div>
-            </div>
+        <article class="panel">
+            <section>
+                <h1>Manual del generador TAC para Pascal</h1>
+                <button type="button" class="print-hide" onclick="window.print()">Imprimir o guardar como PDF</button>
+                <p>Una línea de Pascal puede requerir varias operaciones. El código de tres direcciones (TAC) permite ver en qué orden se realizan y dónde se guarda cada resultado parcial.</p>
 
-            <!-- 1. Introducción Detallada -->
-            <div class="manual-section">
-                <h2>1. Fundamentos del código de tres direcciones (TAC).</h2>
-                <p>El código de tres direcciones (Three-Address Code) es una representación intermedia utilizada por compiladores para simplificar expresiones complejas. Su característica principal es que cada instrucción contiene, como máximo, un operador y tres direcciones (dos operandos y un resultado).</p>
-                <div>
-                    <strong>Ventajas del TAC en este compilador:</strong>
-                    <ul>
-                        <li>Descompone expresiones lineales complejas en pasos atómicos.</li>
-                        <li>Facilita la detección de bloques básicos para optimización.</li>
-                        <li>Mantiene una correspondencia directa con el flujo lógico del lenguaje Pascal.</li>
-                        <li>Permite una abstracción del hardware final, funcionando como una "CPU ideal".</li>
-                    </ul>
-                </div>
-            </div>
+                <h2>Compilar un programa</h2>
+                <p>En <strong>Simulador TAC</strong>, pega el programa en el editor o pulsa <strong>Importar</strong> para abrir un archivo <code>.pas</code>. Después selecciona <strong>Compilar</strong>. Si aparece un error semántico, corrígelo antes de interpretar la salida.</p>
+                <pre><code>program Compra;
+var
+  precio, cantidad, total: integer;
+begin
+  precio := 25;
+  cantidad := 4;
+  total := precio * cantidad + 10;
+  writeln(total);
+end.</code></pre>
+                <p>Pulsa <strong>Completo</strong> y selecciona la instrucción <code>t1 = precio * cantidad</code>. El editor resalta la línea 7. Las dos instrucciones siguientes provienen de esa misma línea.</p>
+                <pre><code>t1 = precio * cantidad
+t2 = t1 + 10
+total = t2</code></pre>
+                <p>La primera instrucción usa tres direcciones. Dos identifican los operandos, <code>precio</code> y <code>cantidad</code>. La tercera indica el destino, <code>t1</code>. Este nombre temporal guarda el producto mientras se calcula la suma.</p>
+                <p>El cargo de 10 se añade una vez por compra. Si escribes <code>precio * (cantidad + 10)</code>, la suma se calcula primero. Compara la nueva instrucción de <code>t1</code> con la anterior. La salida describe las operaciones, sin ejecutar la compra ni mostrar el importe final.</p>
 
-            <!-- 2. Arquitectura del Generador -->
-            <div class="manual-section">
-                <h2>2. Arquitectura de software.</h2>
-                <p>El backend de este generador sigue un diseño modular basado en el patrón Visitor para <b>recorrer</b> el Árbol de Sintaxis Abstracta (AST):</p>
-                <div class="arch-grid">
-                    <div class="arch-panel">
-                        <h4>AST Walker</h4>
-                        <p>Realiza un recorrido DFS Postorden. Procesa los hijos (operandos) antes que el padre (operador), asegurando la precedencia correcta de las operaciones.</p>
-                    </div>
-                    <div class="arch-panel">
-                        <h4>Manager System</h4>
-                        <p><b>TempManager:</b> Gestiona `t1, t2...` con rastro de tipos.<br><b>LabelManager:</b> Genera etiquetas `L1, L2...` únicas.</p>
-                    </div>
-                    <div class="arch-panel">
-                        <h4>Peephole Optimizer</h4>
-                        <p>Realiza un post-procesamiento para eliminar etiquetas huérfanas y aplicar <i>Jump Threading</i>, redirigiendo saltos indirectos al destino final para un TAC más compacto.</p>
-                    </div>
-                </div>
-            </div>
+                <h2>Recorrer las instrucciones</h2>
+                <p>Usa <strong>Adelante</strong> y <strong>Atrás</strong> para revisar un paso a la vez. La explicación aparece debajo del editor. <strong>Auto</strong> inicia el recorrido y <strong>Pausa</strong> lo detiene. Con <strong>Reiniciar</strong> vuelves al principio y conservas el código fuente.</p>
+            </section>
 
-            <!-- 3. Especificación de Transformaciones (LO MÁS IMPORTANTE) -->
-            <div class="manual-section">
-                <h2>3. Reglas de transformación (Pascal a TAC).</h2>
-                <p>A continuación se detallan las lógica de traducción para las estructuras más importantes soportadas:</p>
+            <section>
+                <h2>Seguir una decisión</h2>
+                <p>Vuelve al ejemplo original. Para cobrar el cargo solo en compras de menos de cinco artículos, sustituye la línea 7 por este fragmento y compila de nuevo.</p>
+                <pre><code>  total := precio * cantidad;
+  if cantidad &lt; 5 then
+    total := total + 10;</code></pre>
+                <p>Busca la comparación con <code>5</code>. La instrucción <code>IfZ</code> toma el salto cuando el resultado es falso. Con cuatro artículos se suma el cargo. Con cinco, el salto lleva a la etiqueta situada después de la suma.</p>
+                <p>Una etiqueta como <code>L1:</code> identifica un punto del código. A diferencia de <code>IfZ</code>, un salto <code>goto</code> lleva a su destino sin evaluar una condición. En un ciclo <code>while</code>, ese salto permite volver a la prueba al terminar cada vuelta.</p>
+                <p>El simulador muestra las instrucciones en el orden en que se generaron. Por eso la suma sigue visible aunque cambies la cantidad a cinco.</p>
 
-                <!-- 3.1 Expresiones -->
-                <h3>3.1 Expresiones aritméticas y lógicas.</h3>
-                <p>Las expresiones se evalúan recursivamente respetando la convención matemática estándar (DFS Postorden):</p>
+                <h2>Interpretar una llamada</h2>
+                <p>Al final del ejemplo, <code>writeln(total)</code> solicita la impresión de un entero. En la salida se lee lo siguiente.</p>
+                <pre><code>PushParam total
+LCall _PrintInt
+PopParams 4</code></pre>
+                <p><code>PushParam</code> coloca el argumento en la pila, un espacio de memoria que la llamada usa de forma temporal. <code>LCall</code> invoca la rutina de impresión. Al regresar, <code>PopParams 4</code> libera los cuatro bytes reservados para el entero. El número indica espacio en memoria, no la cantidad de artículos.</p>
 
-                <div>
-                    <strong>Jerarquía de operaciones pura:</strong>
-                    <ul>
-                        <li><strong>1. Paréntesis:</strong> Máxima prioridad, de izquierda a derecha y por profundidad.</li>
-                        <li><strong>2. Potencias (**, ^):</strong> Se evalúan tras los paréntesis, permitiendo cálculos científicos.</li>
-                        <li><strong>3. Multiplicaciones (*), divisiones (/) y módulo (mod):</strong> Segundo peldaño de precedencia.</li>
-                        <li><strong>4. Sumas (+) y restas (-):</strong> Último nivel jerárquico.</li>
-                    </ul>
-
-                    <strong>Jerarquía de operaciones lógicas:</strong>
-                    <ul>
-                        <li><strong>1. Operador relacional AND:</strong> Comparte el mismo nivel que la multiplicación. Se evalúa estrictamente antes que el OR.</li>
-                        <li><strong>2. Operador lógico OR:</strong> Comparte el mismo nivel de precedencia que la suma. Se procesa en última instancia.</li>
-                    </ul>
-
-                    <div>
-                        <p><em>Ejemplo: Para <code>x := ((a*b)+(c-d))/(e+f)</code>, el generador buscará a la izquierda el grupo base <code>(a*b)</code> para emitir <code>t1</code>, luego al grupo <code>(c-d)</code> generando <code>t2</code>, los sumará en <code>t3</code>... Esto preserva la lectura natural matemáticamente correcta del desarrollador.</em></p>
-                    </div>
-                </div>
-
-                <p>El resultado de cada paso se almacena en una variable temporal única.</p>
-               
-                <table class="manual-table">
-                    
-                    <thead>
-                        <tr>
-                            <th>Estructura Pascal</th>
-                            <th>Ejemplo código original</th>
-                            <th>Traducción TAC</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Operación binaria</td>
-                            <td><code>x := a + b * c;</code></td>
-                            <td><code>t1 = b * c<br>t2 = a + t1<br>x = t2</code></td>
-                        </tr>
-                        <tr>
-                            <td>Operación unaria</td>
-                            <td><code>res := not activado;</code></td>
-                            <td><code>t1 = activado == 0<br>res = t1</code></td>
-                        </tr>
-                        <tr>
-                            <td>Relacional compuesto (&lt;=, &gt;=, &lt;&gt;)</td>
-                            <td><code>x := a &lt;= b;</code></td>
-                            <td><code>t1 = a &lt; b<br>t2 = a = b<br>t3 = t1 or t2<br>x = t3</code></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div>
-                    <strong>Concatenación de cadenas e inferencia:</strong>
-                    <p>
-                        Nuestro compilador soporta <strong>concatenación híbrida automática</strong>. Al realizar una operación <code>+</code> donde uno de los operandos es una cadena (ej: <code>'Total: ' + x</code>), el generador marca el temporal resultante como tipo <strong>string</strong>. Esto permite que el sistema decida dinámicamente si invocar <code>_PrintString</code> o <code>_PrintInt</code> al usar <code>writeln</code>, garantizando una salida siempre coherente.
-                    </p>
-                </div>
-
-                <div>
-                    <strong>Descomposición de operadores relacionales:</strong>
-                    <p>
-                        Los operadores compuestos como <strong>menor o igual (<code>&lt;=</code>)</strong>, <strong>mayor o igual (<code>&gt;=</code>)</strong> y <strong>distinto (<code>&lt;&gt;</code>)</strong> no se evalúan como una instrucción atómica en el sistema. Para asegurar un nivel de granularidad estricto, el <strong>ASTWalker intercepta estos operadores separándolos en sus componentes puros</strong>, guardando cada uno en un temporal único y uniendo el resultado mediante un conector <code>or</code>.
-                    </p>
-                </div>
-
-                <!-- 3.2 Control de Flujo -->
-                <h3>3.2 Estructuras de control de flujo.</h3>
-                <p>El simulador está diseñado para operar <strong>única y exclusivamente con la instrucción <code>IfZ</code> (If Zero / Saltar si es falso)</strong> y secuencias <code>goto</code>. La instrucción tradicional "If" NO es empleada bajo ninguna circunstancia, lo que fuerza a invertir algebraicamente los saltos para estructurar bloques eficientemente de manera estricta.</p>
-                
-                <div class="manual-code-view">
-                    <h4>Esquema de selección (IF-ELSE)</h4>
-                    <p>Si la condición es falsa, se salta a la etiqueta del bloque <code>else</code> o a la salida.</p>
-                    <pre>
-t1 = [condición]
-IfZ t1 goto L_ELSE
-[Bloque THEN]
-goto L_END
-L_ELSE:
-[Bloque ELSE]
-L_END:
-                    </pre>
-                </div>
-
-                <div class="manual-code-view">
-                    <h4>Esquema de repetición (WHILE)</h4>
-                    <p>Se evalúa la condición al inicio; si es falsa, escapa del bucle. Al final del cuerpo, regresa al inicio.</p>
-                    <pre>
-L_START:
-t1 = [condición]
-IfZ t1 goto L_END
-[Cuerpo del Bucle]
-goto L_START
-L_END:
-                    </pre>
-                </div>
-
-                <div>
-                    <strong>Optimización de mirilla (Peephole Optimization):</strong>
-                    <p>
-                        Aunque estas plantillas son el estándar teórico, nuestro sistema cuenta con un motor de optimización que analiza el TAC final. Si detecta un <code>goto</code> a una etiqueta que inmediatamente realiza otro salto (común al final de bucles o condicionales), aplicará <strong>Jump Threading</strong> para saltar directamente al destino final, eliminando etiquetas redundantes y haciendo el código un 20% más eficiente.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 3.3 Subrutinas -->
-            <div class="manual-section">
-                <h2>4. Gestión de subrutinas y pila.</h2>
-                <p>El generador soporta la definición y llamada de funciones y procedimientos siguiendo la convención de pasaje de parámetros por pila.</p>
-                <table class="manual-table">
-                    <thead>
-                        <tr>
-                            <th>Acción</th>
-                            <th>Instrucciones TAC</th>
-                            <th>Significado</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Definición</td>
-                            <td><code>BeginFunc suma</code></td>
-                            <td>Establece el marco de la subrutina.</td>
-                        </tr>
-                        <tr>
-                            <td>Llamada</td>
-                            <td><code>t1 = LCall suma</code></td>
-                            <td>Llamada larga con retorno capturado en un temporal.</td>
-                        </tr>
-                        <tr>
-                            <td>Impresión</td>
-                            <td><code>LCall _PrintString / _PrintInt</code></td>
-                            <td>Diferenciación automática de tipos por el generador.</td>
-                        </tr>
-                        <tr>
-                            <td>Parámetros</td>
-                            <td><code>PushParam a</code></td>
-                            <td>Pasaje de Derecha a Izquierda (estándar cdecl).</td>
-                        </tr>
-                        <tr>
-                            <td>Limpieza</td>
-                            <td><code>PopParams 8</code></td>
-                            <td>Liberación automática de bytes (Stack cleanup).</td>
-                        </tr>
-                        <tr>
-                            <td>Retorno</td>
-                            <td><code>Return tN</code></td>
-                            <td>Devolución del último cálculo al invocador.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- 5. Guía de Operación Paso a Paso -->
-            <div class="manual-section">
-                <h2>5. Guía de operación detallada.</h2>
-                <p>El simulador ha sido diseñado para ofrecer una experiencia educativa y técnica. Siga estos pasos para maximizar su uso:</p>
-
-                <div>
-                    <h4>Paso 0: Requisitos del servidor y despliegue.</h4>
-                    <p>Antes de iniciar, asegúrese de que su entorno local cumple con los siguientes requisitos técnicos:</p>
-                    <ul>
-                        <li><strong>Servidor Web:</strong> Se recomienda el uso de <strong>WAMP Server 3.x</strong>, XAMPP o Laragon.</li>
-                        <li><strong>Versión de PHP:</strong> Es indispensable contar con <strong>PHP 8.0 o superior</strong> para soportar la lógica moderna del generador.</li>
-                        <li><strong>Directorio de Trabajo:</strong> El proyecto debe alojarse dentro de la carpeta <code>www</code> (WAMP) o <code>htdocs</code> (XAMPP). La ruta recomendada es <code>/Unidad 2/</code>.</li>
-                        <li><strong>Acceso Directo:</strong> Inicie su servidor y acceda simplemente al directorio raíz: <code>http://localhost/Unidad 2/</code>. El archivo <strong>index.php</strong> se encargará de redirigirle automáticamente al simulador interactivo.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4>Paso 1: preparación del código fuente.</h4>
-                    <p>Existen tres formas de cargar su código Pascal:</p>
-                    <ul>
-                        <li><strong>Escritura directa:</strong> El editor cuenta con resaltado de sintaxis para facilitar la escritura manual.</li>
-                        <li><strong>Carga dinámica:</strong> Utilice el botón <code>Importar</code> para leer archivos <code>.pas</code> directamente desde su sistema local.</li>
-                        <li><strong>Plantillas de prueba:</strong> El sistema incluye ejemplos predefinidos.</li>
-                    </ul>
-                    <!-- VISTA DEL SIMULADOR 1 -->
-                    <div class="manual-code-view">
-                        <span>program</span> Test;<br>
-                        <span>var</span> x: integer;<br>
-                        <span>begin</span><br>
-                        &nbsp;&nbsp;x := ((a*b)+(c-d))/(e+f);<br>
-                        <span>end</span>.<br>
-                        <div>
-                            <span>Compilar</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h4>Paso 2: procesamiento y compilación.</h4>
-                    <p>Al presionar <code>Compilar</code>, el motor ejecuta el pipeline completo. Si el código tiene errores, el sistema mostrará un panel de advertencias. <strong>Aun con advertencias, el sistema intentará generar el código intermedio.</strong></p>
-                    <!-- VISTA STATUS -->
-                    <div class="manual-code-view">
-                       Compilación correcta
-                    </div>
-                </div>
-
-                <div>
-                    <h4>Paso 3: modos de navegación del TAC.</h4>
-                    <p>Una vez que el código ha sido procesado, el panel derecho se activa. Así se visualiza el área interactiva (con scroll dinámico basado en animaciones):</p>
-                    
-                    <!-- VISTA DEL SIMULADOR CONSOLA -->
-                    <div class="manual-code-view">
-                        <div>
-                             <span>Código en 3 direcciones</span>
-                             <span>8 instr</span>
-                        </div>
-                        <span>// Main Entry Point</span><br>
-                        <span>begin_program</span><br>
-                        <span><span>t1</span> = a * b</span> <i>&nbsp;← Resalta la línea evaluada actual</i><br>
-                        <span>t2</span> = c - d<br>
-                        <span>t3</span> = <span>t1</span> + <span>t2</span><br>
-                        <div>...</div>
-                        
-                        <div>
-                            <span>Completo</span>
-                            <span>Auto</span>
-                            <span>Atrás</span>
-                            <span>Adelante</span>
-                        </div>
-                    </div>
-
-                    <p>Puede elegir entre tres opciones de control manual o automatizado:</p>
-                    <div>
-                        <div>
-                            <strong>Modo manual</strong>
-                            <p>Use los botones <strong>Adelante</strong> y <strong>Atrás</strong> para avanzar una instrucción a la vez. Ideal para entender la descomposición de expresiones.</p>
-                        </div>
-                        <div>
-                            <strong>Modo automático</strong>
-                            <p>El botón <strong>Auto</strong> reproduce la generación con un delay de 500ms. Permite observar el "burbujeo" de la recursividad en vivo.</p>
-                        </div>
-                        <div>
-                            <strong>Modo instantáneo</strong>
-                            <p>El botón <strong>Completo</strong> despliega todas las instrucciones de golpe, útil para análisis rápidos de flujos extensos.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h4>Paso 4: análisis y trazabilidad (funciones pro).</h4>
-                    <p>Para los usuarios que realizan depuración técnica:</p>
-                    <ul>
-                        <li><strong>Código de origen:</strong> Seleccione una instrucción TAC para resaltar la línea de Pascal que la generó.</li>
-                        <li><strong>Explicación:</strong> Debajo del editor se describe la instrucción seleccionada.</li>
-                        <li><strong>Sintaxis:</strong> Los temporales aparecen en ámbar, las etiquetas en verde, los operadores en rosa y las palabras clave en azul.</li>
-                    </ul>
-                </div>
-
-                <!-- SECCIÓN GITHUB ADICIONAL -->
-                <div>
-                    <h2>6. Recursos y Código Fuente.</h2>
-                    <p>Todo el ecosistema de este generador, incluyendo el analizador semántico original y el backend de TAC, está disponible bajo licencia MIT en el repositorio oficial:</p>
-                    
-                    <a href="https://github.com/20pedro01/Generador-TAC-Pascal" target="_blank">
-                        <svg height="32" viewBox="0 0 16 16" version="1.1" width="32" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                        Ver Repositorio en GitHub
-                    </a>
-                </div>
-            </div>
-            </div>
-        </div>
+                <h2>Uso local</h2>
+                <p>Con PHP 8 instalado, abre una terminal en la raíz del <a href="https://github.com/CyberPenguin777/generador-tac-pascal">repositorio del generador</a>. Ejecuta el comando y abre <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a> en el navegador.</p>
+                <pre><code>php -S 127.0.0.1:8000 -t Generador-TAC-Pascal</code></pre>
+            </section>
+        </article>
     </div>
-
-
 
     <!-- Tab Content: About -->
     <div id="tab-about" class="tab-content">
@@ -840,7 +567,7 @@ L_END:
                 if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
 
                 // Si estamos en modo de navegación TAC, capturamos las flechas aunque el editor tenga el foco azul
-                if (navFocus === 'TAC') {
+                if (navFocus === 'TAC' && document.querySelector('#tab-simulador.active')) {
                     e.preventDefault();
                     if (e.key === 'ArrowDown') step();
                     else stepBack();
